@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== META & SEO ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | UXORA Creative Agency</title>
+  <meta name="description" content="Browse UXORA's previous and example works: graphic design, UI design, website frontend and short video showcases.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ===== STYLESHEET ===== -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="container nav-inner">
+      <!-- Logo icon + UXORA name -->
+      <a href="index.html" class="logo">
+        <img src="images/uxora-logo.png" alt="UXORA logo" height="40">
+        <span class="logo-text">UXORA</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#works">Works</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#process">Process</a>
+        <a href="index.html#contact" class="btn btn-primary btn-sm">Start a Project</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PAGE HEADER ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow reveal">Gallery</p>
+        <h1 class="reveal">Previous &amp; <span class="gradient-text">example works.</span></h1>
+        <p class="hero-text reveal">A collection of projects we have delivered for clients, along with concept pieces that show what UXORA can create for your brand.</p>
+      </div>
+    </section>
+
+    <!-- ===== IMAGE GALLERY ===== -->
+    <section class="section section-tight" id="gallery">
+      <div class="container">
+
+        <!-- Filter by category -->
+        <div class="filters" id="galleryFilters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="graphic">Graphic</button>
+          <button class="filter-btn" data-filter="ui">UI</button>
+          <button class="filter-btn" data-filter="web">Website</button>
+        </div>
+
+        <!-- Filter by type: client work or example/concept work -->
+        <div class="filters filters-small" id="typeFilters">
+          <button class="filter-btn active" data-type="all">All Types</button>
+          <button class="filter-btn" data-type="client">Client Work</button>
+          <button class="filter-btn" data-type="example">Example Work</button>
+        </div>
+
+        <!--
+          HOW TO ADD A WORK:
+          Copy one <figure> block, then change:
+          - data-category: graphic | ui | web
+          - data-type: client | example
+          - data-src: path to your image
+          - the title and label text
+        -->
+        <div class="gallery-grid" id="galleryGrid">
+
+          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/travel-1.jpg" tabindex="0" role="button" aria-label="Open image: Travel brochure">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge">Client Work</span><strong>Travel Brochure</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/travel-2.jpg" tabindex="0" role="button" aria-label="Open image: Travel business design">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge">Client Work</span><strong>Travel Business Design</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/wedding-1.jpg" tabindex="0" role="button" aria-label="Open image: Wedding invitation">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge">Client Work</span><strong>Wedding Invitation</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/wedding-2.jpg" tabindex="0" role="button" aria-label="Open image: Wedding invitation suite">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge">Client Work</span><strong>Wedding Invitation Suite</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="ui" data-type="example" data-src="images/gallery/ui-1.jpg" tabindex="0" role="button" aria-label="Open image: Mobile app UI concept">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge badge-alt">Example Work</span><strong>Mobile App UI Concept</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="ui" data-type="example" data-src="images/gallery/ui-2.jpg" tabindex="0" role="button" aria-label="Open image: Dashboard UI concept">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge badge-alt">Example Work</span><strong>Dashboard UI Concept</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="web" data-type="example" data-src="images/gallery/web-1.jpg" tabindex="0" role="button" aria-label="Open image: Landing page concept">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge badge-alt">Example Work</span><strong>Landing Page Concept</strong></figcaption>
+          </figure>
+
+          <figure class="g-item" data-category="graphic" data-type="example" data-src="images/gallery/graphic-1.jpg" tabindex="0" role="button" aria-label="Open image: Social media design">
+            <div class="g-thumb"></div>
+            <figcaption><span class="badge badge-alt">Example Work</span><strong>Social Media Design</strong></figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Message shown when a filter has no results -->
+        <p class="empty-msg" id="emptyMsg" hidden>No works found for this filter yet.</p>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO SHOWCASE ===== -->
+    <section class="section section-dark" id="videos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Video Showcase</p>
+          <h2>Our work in <span class="gradient-text">motion</span></h2>
+        </div>
+
+        <div class="grid grid-3">
+          <!-- Video 1: replace file name and poster image -->
+          <article class="video-card reveal">
+            <video controls preload="metadata" playsinline poster="images/video-1-poster.jpg">
+              <source src="videos/video-1.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-info"><h3>Video Title 1</h3><p>Short description of this video.</p></div>
+          </article>
+
+          <!-- Video 2 -->
+          <article class="video-card reveal">
+            <video controls preload="metadata" playsinline poster="images/video-2-poster.jpg">
+              <source src="videos/video-2.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-info"><h3>Video Title 2</h3><p>Short description of this video.</p></div>
+          </article>
+
+          <!-- Video 3 -->
+          <article class="video-card reveal">
+            <video controls preload="metadata" playsinline poster="images/video-3-poster.jpg">
+              <source src="videos/video-3.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="video-info"><h3>Video Title 3</h3><p>Short description of this video.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION ===== -->
+    <section class="section">
+      <div class="container center-text reveal">
+        <h2>Like what you <span class="gradient-text">see?</span></h2>
+        <p class="hero-text centered">Let's create something just as good for your brand.</p>
+        <a href="index.html#contact" class="btn btn-primary">Start a Project</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== LIGHTBOX (full-size image viewer) ===== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">&#8249;</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">&#8250;</button>
+    <p class="lb-caption" id="lbCaption"></p>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> UXORA. All rights reserved.</p>
+      <p>UI &bull; Graphics &bull; Frontend</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script src="script.js"></script>
+</body>
+</html>

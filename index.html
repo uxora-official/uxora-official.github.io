@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== META & SEO ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UXORA | Creative Agency – UI, Graphics & Frontend</title>
+  <meta name="description" content="UXORA is a creative agency delivering professional UI design, graphic design and website frontend development for brands and businesses.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- ===== FONTS ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- ===== STYLESHEET ===== -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- Logo icon + UXORA name -->
+      <a href="#home" class="logo">
+        <img src="images/uxora-logo.png" alt="UXORA logo" height="40">
+        <span class="logo-text">UXORA</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#works">Works</a>
+        <!-- Gallery tab (separate page) -->
+        <a href="gallery.html">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <p class="eyebrow reveal">Creative Agency</p>
+        <h1 class="reveal">We craft brands, interfaces &amp; <span class="gradient-text">digital experiences.</span></h1>
+        <p class="hero-text reveal">UXORA delivers professional creative solutions for brands and businesses, from stunning graphics to polished UI designs and fast, responsive websites.</p>
+        <div class="hero-actions reveal">
+          <a href="#works" class="btn btn-primary">View Our Works</a>
+          <a href="gallery.html" class="btn btn-outline">Open Gallery</a>
+        </div>
+      </div>
+      <div class="hero-glow"></div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What We Do</p>
+          <h2>Services built for <span class="gradient-text">growing brands</span></h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card reveal">
+            <div class="icon">UI</div>
+            <h3>UI Services</h3>
+            <p>Clean, intuitive interface designs for websites and apps that look sharp and are easy to use.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">Gr</div>
+            <h3>Graphic Services</h3>
+            <p>Brochures, wedding invitations, social media designs and branding materials with a polished finish.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon">&lt;/&gt;</div>
+            <h3>Website (Frontend)</h3>
+            <p>Responsive, fast and modern websites built with clean HTML, CSS and JavaScript.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SHOWCASE / WORKS SECTION (featured projects) ===== -->
+    <section class="section section-dark" id="works">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Works</p>
+          <h2>Selected <span class="gradient-text">projects</span></h2>
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="filters reveal" id="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="graphic">Graphic</button>
+          <button class="filter-btn" data-filter="ui">UI</button>
+          <button class="filter-btn" data-filter="web">Website</button>
+        </div>
+
+        <!-- Project cards: replace .work-thumb background with your images -->
+        <div class="grid grid-2" id="workGrid">
+          <article class="work reveal" data-category="graphic">
+            <div class="work-thumb" style="background-image:url('images/work-travel.jpg')"></div>
+            <div class="work-info">
+              <span class="tag">Graphic</span>
+              <h3>Travel Agency Business Designs</h3>
+              <p>Brochures and business materials designed to present the agency professionally.</p>
+            </div>
+          </article>
+
+          <article class="work reveal" data-category="graphic">
+            <div class="work-thumb" style="background-image:url('images/work-wedding.jpg')"></div>
+            <div class="work-info">
+              <span class="tag">Graphic</span>
+              <h3>Wedding Invitations</h3>
+              <p>Elegant, custom invitation designs made for a memorable celebration.</p>
+            </div>
+          </article>
+
+          <article class="work reveal" data-category="ui">
+            <div class="work-thumb" style="background-image:url('images/work-3.jpg')"></div>
+            <div class="work-info">
+              <span class="tag">UI</span>
+              <h3>Project Title (Client 3)</h3>
+              <p>Short description of what you delivered for this client.</p>
+            </div>
+          </article>
+
+          <article class="work reveal" data-category="web">
+            <div class="work-thumb" style="background-image:url('images/work-4.jpg')"></div>
+            <div class="work-info">
+              <span class="tag">Website</span>
+              <h3>Project Title (Client 4)</h3>
+              <p>Short description of what you delivered for this client.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Button leading to the full gallery page -->
+        <div class="center reveal">
+          <a href="gallery.html" class="btn btn-primary">View Full Gallery &amp; Videos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="eyebrow">About UXORA</p>
+          <h2>Skilled creatives. <span class="gradient-text">Consistent quality.</span></h2>
+        </div>
+        <div class="reveal">
+          <p>UXORA is a creative agency providing professional creative solutions for brands and businesses. We offer graphic design, UI design and website frontend development.</p>
+          <p>Our agency manages skilled creatives to ensure consistent, high-quality output across all projects, so every deliverable looks polished and on-brand.</p>
+          <ul class="checklist">
+            <li>Professional, brand-focused design</li>
+            <li>Clear communication from brief to delivery</li>
+            <li>Responsive, modern frontend builds</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROCESS SECTION ===== -->
+    <section class="section section-dark" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How We Work</p>
+          <h2>A simple, <span class="gradient-text">clear process</span></h2>
+        </div>
+        <div class="grid grid-4">
+          <div class="step reveal"><span>01</span><h3>Brief</h3><p>We learn your goals, audience and style.</p></div>
+          <div class="step reveal"><span>02</span><h3>Design</h3><p>Concepts are created and refined with you.</p></div>
+          <div class="step reveal"><span>03</span><h3>Build</h3><p>Designs are finalised or developed into code.</p></div>
+          <div class="step reveal"><span>04</span><h3>Deliver</h3><p>You receive polished, ready-to-use files.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's build something <span class="gradient-text">great.</span></h2>
+          <p>Tell us about your project and we'll get back to you.</p>
+          <!-- Social links -->
+          <div class="socials">
+            <a href="https://www.facebook.com/profile.php?id=61584747630484" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/company/143896415/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <label>Name
+            <input type="text" id="name" placeholder="Your name" required>
+          </label>
+          <label>Email
+            <input type="email" id="email" placeholder="you@email.com" required>
+          </label>
+          <label>Service
+            <select id="service">
+              <option>UI Services</option>
+              <option>Graphic Services</option>
+              <option>Website (Frontend)</option>
+            </select>
+          </label>
+          <label>Message
+            <textarea id="message" rows="4" placeholder="Tell us about your project" required></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> UXORA. All rights reserved.</p>
+      <p>UI &bull; Graphics &bull; Frontend</p>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script src="script.js"></script>
+</body>
+</html>
