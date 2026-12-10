@@ -25,6 +25,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
+[hidden] { display: none !important; } /* makes the hidden attribute always work */
 .container { width: min(1140px, 92%); margin-inline: auto; }
 .center { text-align: center; margin-top: 50px; }
 .center-text { text-align: center; }
@@ -175,7 +176,7 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .card h3 { margin-bottom: 10px; }
 .card p { color: var(--muted); }
 
-/* ===== FILTER BUTTONS (shared by works + gallery) ===== */
+/* ===== FILTER BUTTONS (gallery page + popup buttons) ===== */
 .filters { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
 .filters-small { margin-top: -18px; margin-bottom: 36px; }
 .filters-small .filter-btn { padding: 5px 16px; font-size: .85rem; }
@@ -189,37 +190,13 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 .filter-btn:hover { border-color: var(--lime-1); color: var(--lime-1); }
 .filter-btn.active { background: var(--gradient); color: var(--black); border-color: transparent; }
 
-/* ===== WORKS / SHOWCASE (home page) ===== */
-.work {
-  background: var(--black);
-  border: 1px solid rgba(254,255,243,.08);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: transform .3s, box-shadow .3s;
-}
-.work:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(119,255,0,.15); }
-.work.hide { display: none; }
-.work-thumb {
-  aspect-ratio: 16 / 10;
-  background: var(--gradient) center / cover no-repeat; /* fallback if image missing */
-  transition: transform .5s;
-}
-.work:hover .work-thumb { transform: scale(1.04); }
-.work-info { padding: 26px; position: relative; background: var(--black); }
-.work-info p { color: var(--muted); margin-top: 8px; }
-.tag {
-  display: inline-block; margin-bottom: 10px;
-  font-size: .75rem; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--lime-1); font-family: var(--font-head);
-}
-
-/* ===== GALLERY GRID (gallery page) ===== */
+/* ===== PROJECT CARDS (used by home works + gallery) ===== */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 22px;
 }
-.g-item {
+.p-item {
   position: relative;
   border-radius: var(--radius);
   overflow: hidden;
@@ -228,34 +205,177 @@ h3 { font-size: 1.25rem; font-weight: 600; }
   border: 1px solid rgba(254,255,243,.08);
   transition: transform .3s, box-shadow .3s, border-color .3s;
 }
-.g-item:hover, .g-item:focus-visible {
+.p-item:hover, .p-item:focus-visible {
   transform: translateY(-6px);
   border-color: var(--lime-2);
   box-shadow: 0 16px 40px rgba(119,255,0,.15);
   outline: none;
 }
-.g-item.hide { display: none; }
-.g-thumb {
+.p-item.hide { display: none; }
+
+/* Card image: a real <img> that fills the card (neon gradient shows if the image is missing) */
+.p-thumb {
   aspect-ratio: 4 / 3;
-  background: var(--gradient) center / cover no-repeat; /* fallback if image missing */
+  overflow: hidden;
+  background: var(--gradient);
+}
+.p-thumb img {
+  width: 100%; height: 100%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
   transition: transform .5s;
 }
-.g-item:hover .g-thumb { transform: scale(1.06); }
-.g-item figcaption {
+/* The card shows only the FIRST image. Extra images are used inside the popup. */
+.p-thumb img + img { display: none; }
+.p-item:hover .p-thumb img { transform: scale(1.06); }
+
+/* "2 images" tag on cards that have more than one image (added by script.js) */
+.p-count {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  font-family: var(--font-head);
+  font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+  background: rgba(0,0,0,.72); color: var(--lime-1);
+  border: 1px solid rgba(187,255,0,.5);
+}
+
+.p-caption {
   position: absolute; inset: auto 0 0 0;
-  padding: 40px 16px 14px;
-  background: linear-gradient(transparent, rgba(0,0,0,.9));
+  padding: 44px 16px 14px;
+  background: linear-gradient(transparent, rgba(0,0,0,.92));
   display: flex; flex-direction: column; gap: 4px;
   font-family: var(--font-head);
 }
+.p-caption strong { font-size: 1.05rem; font-weight: 600; }
+.p-more { font-family: var(--font-body); font-size: .78rem; color: var(--lime-1); opacity: .9; }
 .badge {
   align-self: flex-start;
+  display: inline-block;
+  font-family: var(--font-head);
   font-size: .68rem; letter-spacing: 1.5px; text-transform: uppercase;
   padding: 2px 10px; border-radius: 50px;
   background: var(--gradient); color: var(--black); font-weight: 600;
 }
 .badge-alt { background: transparent; color: var(--lime-1); border: 1px solid var(--lime-1); }
 .empty-msg { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* =====================================================
+   PROJECT POPUP (modal) - SIZE ADJUSTS TO THE IMAGE
+   - The box is as big as the image (up to the screen limits).
+   - Side layout (default): image on the left, details on the right.
+   - .is-stacked (wide images / phones): image on top, details below.
+   - The class is set automatically by script.js.
+   - Projects with 2+ images get arrows + a counter on the image.
+   ===================================================== */
+.modal {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(0,0,0,.86);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.modal.open { display: flex; animation: modalFade .25s ease; }
+@keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- The popup box: wraps tightly around its content --- */
+.modal-box {
+  position: relative;
+  display: flex; flex-direction: row;
+  width: fit-content;
+  min-width: min(380px, 100%);
+  max-width: min(1180px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  background: var(--charcoal);
+  border: 1px solid rgba(254,255,243,.12);
+  border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6);
+}
+
+/* --- Image area: takes the image's own size --- */
+.modal-media {
+  position: relative; /* holds the image arrows + counter */
+  flex: 0 1 auto; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+}
+.modal-media img {
+  display: block;
+  width: auto; height: auto;
+  /* leaves 340px for the details column */
+  max-width: calc(min(1180px, 100vw - 48px) - 340px);
+  max-height: calc(100vh - 50px);
+  object-fit: contain;
+}
+
+/* --- Image arrows + counter (only shown when a project has 2+ images) --- */
+.img-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 4;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(0,0,0,.62); color: var(--cream);
+  border: 1px solid rgba(254,255,243,.28);
+  font-size: 1.9rem; line-height: 1;
+  display: grid; place-items: center;
+  padding-bottom: 4px;
+  cursor: pointer; transition: .25s;
+}
+.img-btn:hover { background: var(--gradient); color: var(--black); border-color: transparent; }
+.img-prev { left: 12px; }
+.img-next { right: 12px; }
+.img-count {
+  position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 4;
+  font-family: var(--font-head); font-size: .8rem; letter-spacing: 1.5px;
+  padding: 4px 14px; border-radius: 50px;
+  background: rgba(0,0,0,.72); color: var(--lime-1);
+  border: 1px solid rgba(187,255,0,.45);
+}
+
+/* --- Details area (title, category, description, buttons) --- */
+.modal-body {
+  flex: 0 0 340px; width: 340px;
+  padding: 40px 30px 30px;
+  display: flex; flex-direction: column; gap: 14px;
+  justify-content: center;
+  overflow-y: auto;
+}
+.modal-body h3 { font-size: 1.6rem; }
+.modal-body p { color: var(--muted); }
+.modal-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.modal-nav .filter-btn { padding: 8px 16px; font-size: .85rem; }
+
+/* --- Stacked layout: image on top, details below (wide images) --- */
+.modal-box.is-stacked { flex-direction: column; max-width: min(1000px, 100%); }
+.modal-box.is-stacked .modal-media img {
+  max-width: min(1000px, 100vw - 48px);
+  max-height: calc(100vh - 50px - 230px);
+}
+.modal-box.is-stacked .modal-body {
+  flex: 0 0 auto;
+  width: 0; min-width: 100%; /* details always match the image width */
+  max-height: 230px;
+  padding: 24px 28px 26px;
+  justify-content: flex-start;
+}
+
+/* --- Image file missing: show the neon gradient panel --- */
+.modal-box.img-missing .modal-media {
+  width: min(560px, 100vw - 48px); height: 300px;
+  background: var(--gradient);
+}
+.modal-box.img-missing .modal-media img { display: none; }
+
+/* --- Close button --- */
+.modal-close {
+  position: absolute; top: 14px; right: 14px; z-index: 5;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(0,0,0,.65); color: var(--cream);
+  border: 1px solid rgba(254,255,243,.25);
+  font-size: 1.6rem; line-height: 1; cursor: pointer; transition: .25s;
+}
+.modal-close:hover { background: var(--gradient); color: var(--black); border-color: transparent; }
 
 /* ===== VIDEO CARDS ===== */
 .video-card {
@@ -272,30 +392,6 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 }
 .video-info { padding: 22px; }
 .video-info p { color: var(--muted); margin-top: 6px; font-size: .95rem; }
-
-/* ===== LIGHTBOX ===== */
-.lightbox {
-  position: fixed; inset: 0; z-index: 300;
-  background: rgba(0,0,0,.94);
-  display: none; align-items: center; justify-content: center;
-  padding: 60px 70px;
-}
-.lightbox.open { display: flex; }
-.lightbox img { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; }
-.lb-caption {
-  position: absolute; bottom: 22px; left: 0; right: 0;
-  text-align: center; color: var(--muted); font-family: var(--font-head);
-}
-.lb-btn {
-  position: absolute; background: rgba(254,255,243,.08); color: var(--cream);
-  border: 1px solid rgba(254,255,243,.2); border-radius: 50%;
-  width: 46px; height: 46px; font-size: 1.8rem; line-height: 1;
-  cursor: pointer; transition: .25s;
-}
-.lb-btn:hover { background: var(--gradient); color: var(--black); border-color: transparent; }
-.lb-close { top: 20px; right: 20px; }
-.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
-.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
 /* ===== ABOUT ===== */
 .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
@@ -315,12 +411,54 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 /* ===== CONTACT ===== */
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
 .contact-grid > div > p:not(.eyebrow) { color: var(--muted); margin-top: 16px; }
-.socials { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
-.socials a {
-  border: 1px solid rgba(254,255,243,.2);
-  padding: 10px 22px; border-radius: 50px; transition: .25s;
+
+/* --- Communication channels (Facebook + LinkedIn cards) --- */
+.channels { display: grid; gap: 16px; margin-top: 32px; }
+.channel {
+  display: flex; align-items: center; gap: 18px;
+  padding: 22px 24px;
+  background: var(--charcoal);
+  border: 1px solid rgba(254,255,243,.1);
+  border-radius: var(--radius);
+  transition: transform .3s, border-color .3s, box-shadow .3s;
 }
-.socials a:hover { background: var(--gradient); color: var(--black); border-color: transparent; }
+.channel:hover, .channel:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--lime-2);
+  box-shadow: 0 14px 36px rgba(119,255,0,.14);
+  outline: none;
+}
+.channel-primary {
+  border-color: rgba(187,255,0,.45);
+  background: linear-gradient(135deg, rgba(187,255,0,.09), var(--charcoal) 60%);
+}
+.channel-icon {
+  flex: none;
+  width: 54px; height: 54px; border-radius: 14px;
+  display: grid; place-items: center;
+  background: var(--gradient); color: var(--black);
+}
+.channel-icon svg { width: 26px; height: 26px; fill: currentColor; }
+.channel-body { display: grid; gap: 4px; min-width: 0; }
+.channel-tag {
+  font-family: var(--font-head);
+  font-size: .7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--lime-1);
+}
+.channel-name { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; color: var(--cream); line-height: 1.2; }
+.channel-desc { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+.channel-arrow {
+  flex: none; margin-left: auto;
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid rgba(254,255,243,.2);
+  display: grid; place-items: center;
+  transition: .25s;
+}
+.channel:hover .channel-arrow, .channel:focus-visible .channel-arrow {
+  background: var(--gradient); color: var(--black); border-color: transparent; transform: translateX(3px);
+}
+
+/* --- Contact form --- */
 .form {
   background: var(--charcoal);
   padding: 36px; border-radius: var(--radius);
@@ -344,7 +482,7 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 
 /* ===== FOOTER ===== */
 .footer { background: var(--black); border-top: 1px solid rgba(254,255,243,.08); padding: 28px 0; color: var(--muted); font-size: .9rem; }
-.footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.footer-inner { display: flex; justify-content: center; text-align: center; }
 
 /* ===== SCROLL REVEAL ANIMATION ===== */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
@@ -371,12 +509,39 @@ h3 { font-size: 1.25rem; font-weight: 600; }
   .logo-text { font-size: 1.25rem; letter-spacing: 3px; } /* name fits on phones */
   .section { padding: 80px 0; }
   .section-tight { padding-top: 40px; }
-  .lightbox { padding: 70px 14px; }
-  .lb-prev { left: 6px; } .lb-next { right: 6px; }
+
+  /* popup on phones: always image on top, details below, sized to the image */
+  .modal { padding: 12px; }
+  .modal-box,
+  .modal-box.is-stacked {
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100vh - 24px);
+  }
+  .modal-box .modal-media img,
+  .modal-box.is-stacked .modal-media img {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px - 220px);
+  }
+  .modal-box .modal-body,
+  .modal-box.is-stacked .modal-body {
+    flex: 0 0 auto;
+    width: 0; min-width: 100%;
+    max-height: 220px;
+    padding: 20px 20px 22px;
+    justify-content: flex-start;
+  }
+  .modal-box.img-missing .modal-media { width: calc(100vw - 24px); height: 220px; }
+  .img-btn { width: 38px; height: 38px; font-size: 1.6rem; }
+  .img-prev { left: 8px; }
+  .img-next { right: 8px; }
 }
 @media (max-width: 600px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .channel { padding: 18px; gap: 14px; }
+  .channel-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

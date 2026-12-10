@@ -33,44 +33,175 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-/* ===== HOME PAGE: WORKS FILTER ===== */
-const filterButtons = document.querySelectorAll('#filters .filter-btn');
-const workItems = document.querySelectorAll('.work');
+/* ===== PROJECT CARDS + POPUP (home works and gallery) ===== */
+const projectItems = Array.from(document.querySelectorAll('.js-project'));
+const modal = document.getElementById('projectModal');
 
-filterButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+if (projectItems.length && modal) {
+  // Names shown in the popup for each category
+  const CATEGORY_LABELS = {
+    graphic: 'Graphic Design',
+    ui: 'UI Design',
+    web: 'Website (Frontend)'
+  };
 
-    const filter = btn.dataset.filter;
-    workItems.forEach(item => {
-      const match = filter === 'all' || item.dataset.category === filter;
-      item.classList.toggle('hide', !match);
+  const modalBox = modal.querySelector('.modal-box');
+  const modalImg = document.getElementById('modalImg');
+  const modalCat = document.getElementById('modalCat');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const imgPrev = document.getElementById('imgPrev');
+  const imgNext = document.getElementById('imgNext');
+  const imgCount = document.getElementById('imgCount');
+
+  let currentIndex = 0;   // which project is open
+  let currentImage = 0;   // which image of that project is shown
+  let lastFocused = null;
+
+  // Title comes from the <strong> text inside each card
+  const getTitle = item => item.querySelector('strong').textContent.trim();
+  // ALL the <img> tags of a card = all the images of that project
+  const getImgs = item => Array.from(item.querySelectorAll('.p-thumb img'));
+
+  /* --- Card setup: keyboard access, "2 images" tag, hide broken images --- */
+  projectItems.forEach(item => {
+    item.tabIndex = 0;
+    item.setAttribute('role', 'button');
+    item.setAttribute('aria-label', `View details: ${getTitle(item)}`);
+
+    const imgs = getImgs(item);
+
+    // Show a small tag on cards with more than one image
+    if (imgs.length > 1) {
+      const tag = document.createElement('span');
+      tag.className = 'p-count';
+      tag.textContent = `${imgs.length} images`;
+      item.appendChild(tag);
+    }
+
+    // If an image file is missing, hide the broken icon (the neon gradient shows instead)
+    imgs.forEach(img => {
+      img.addEventListener('error', () => { img.style.display = 'none'; });
+      if (img.complete && img.naturalWidth === 0) img.style.display = 'none';
     });
   });
-});
 
-/* ===== GALLERY PAGE ===== */
+  // Only the cards currently visible (the gallery filters hide some)
+  const visibleItems = () => projectItems.filter(i => !i.classList.contains('hide'));
+
+  /* --- Popup size: choose the layout that fits the image shape ---
+     Wide image  -> stacked (image on top, details below)
+     Tall/square -> side by side (image left, details right)       */
+  function applyImageLayout() {
+    const ratio = modalImg.naturalWidth / modalImg.naturalHeight;
+    modalBox.classList.remove('img-missing');
+    modalBox.classList.toggle('is-stacked', ratio > 1.15);
+  }
+
+  /* --- Show one image of the open project (and resize the popup to it) --- */
+  function showImage(index) {
+    const item = visibleItems()[currentIndex];
+    if (!item) return;
+    const imgs = getImgs(item);
+    if (!imgs.length) return;
+
+    currentImage = (index + imgs.length) % imgs.length; // loop around
+    const img = imgs[currentImage];
+
+    modalImg.alt = img.alt || getTitle(item);
+
+    // Resize the popup as soon as the image has loaded
+    modalImg.onload = applyImageLayout;
+    // If the file is missing, show the neon gradient panel instead
+    modalImg.onerror = () => { modalBox.classList.add('img-missing', 'is-stacked'); };
+
+    modalBox.classList.remove('img-missing');
+    modalImg.src = img.src;
+
+    // Image already cached by the browser: size the popup right away
+    if (modalImg.complete && modalImg.naturalWidth) applyImageLayout();
+
+    // Arrows + counter only when the project has 2+ images
+    const multiple = imgs.length > 1;
+    imgPrev.hidden = !multiple;
+    imgNext.hidden = !multiple;
+    imgCount.hidden = !multiple;
+    imgCount.textContent = `${currentImage + 1} / ${imgs.length}`;
+  }
+
+  /* --- Fill the popup with a project's data (starts at its first image) --- */
+  function showProject(index) {
+    const list = visibleItems();
+    if (!list.length) return;
+    currentIndex = (index + list.length) % list.length; // loop around
+    const item = list[currentIndex];
+
+    modalCat.textContent = CATEGORY_LABELS[item.dataset.category] || item.dataset.category;
+    modalTitle.textContent = getTitle(item);
+    modalDesc.textContent = item.dataset.desc || '';
+
+    showImage(0);
+  }
+
+  function openModal(item) {
+    lastFocused = document.activeElement;
+    showProject(visibleItems().indexOf(item));
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  /* --- Open on click / Enter / Space --- */
+  projectItems.forEach(item => {
+    item.addEventListener('click', () => openModal(item));
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(item); }
+    });
+  });
+
+  /* --- Popup controls --- */
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  // Previous / next PROJECT
+  document.getElementById('modalPrev').addEventListener('click', () => showProject(currentIndex - 1));
+  document.getElementById('modalNext').addEventListener('click', () => showProject(currentIndex + 1));
+  // Previous / next IMAGE of the same project
+  imgPrev.addEventListener('click', () => showImage(currentImage - 1));
+  imgNext.addEventListener('click', () => showImage(currentImage + 1));
+  // Click on the dark background closes the popup
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  // Keyboard: Esc closes. Left/Right switch images when the project has 2+,
+  // otherwise they switch projects.
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+    const dir = e.key === 'ArrowLeft' ? -1 : 1;
+    const item = visibleItems()[currentIndex];
+    const hasMultiple = item && getImgs(item).length > 1;
+    if (hasMultiple) showImage(currentImage + dir);
+    else showProject(currentIndex + dir);
+  });
+}
+
+/* ===== GALLERY PAGE: filters + videos ===== */
 if (isGalleryPage) {
-  const items = Array.from(document.querySelectorAll('.g-item'));
+  const items = Array.from(document.querySelectorAll('.p-item'));
   const catButtons = document.querySelectorAll('#galleryFilters .filter-btn');
   const typeButtons = document.querySelectorAll('#typeFilters .filter-btn');
   const emptyMsg = document.getElementById('emptyMsg');
 
   let activeCategory = 'all';
   let activeType = 'all';
-
-  /* --- Lazy-load gallery images (loads only when near the screen) --- */
-  const imgObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const item = entry.target;
-        item.querySelector('.g-thumb').style.backgroundImage = `url('${item.dataset.src}')`;
-        observer.unobserve(item);
-      }
-    });
-  }, { rootMargin: '250px' });
-  items.forEach(item => imgObserver.observe(item));
 
   /* --- Apply both filters (category + type) --- */
   function applyFilters() {
@@ -101,60 +232,6 @@ if (isGalleryPage) {
       activeType = btn.dataset.type;
       applyFilters();
     });
-  });
-
-  /* --- Lightbox (full-size image viewer) --- */
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbCaption = document.getElementById('lbCaption');
-  let currentIndex = 0;
-
-  // Only the items currently visible after filtering
-  const visibleItems = () => items.filter(i => !i.classList.contains('hide'));
-
-  function showImage(index) {
-    const list = visibleItems();
-    if (!list.length) return;
-    currentIndex = (index + list.length) % list.length; // loop around
-    const item = list[currentIndex];
-    const title = item.querySelector('strong').textContent;
-    lbImg.src = item.dataset.src;
-    lbImg.alt = title;
-    lbCaption.textContent = title;
-  }
-
-  function openLightbox(item) {
-    const list = visibleItems();
-    showImage(list.indexOf(item));
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  items.forEach(item => {
-    item.addEventListener('click', () => openLightbox(item));
-    item.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
-    });
-  });
-
-  document.getElementById('lbClose').addEventListener('click', closeLightbox);
-  document.getElementById('lbPrev').addEventListener('click', () => showImage(currentIndex - 1));
-  document.getElementById('lbNext').addEventListener('click', () => showImage(currentIndex + 1));
-  // Click on dark background closes the viewer
-  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
-  // Keyboard controls
-  document.addEventListener('keydown', e => {
-    if (!lightbox.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
-    if (e.key === 'ArrowRight') showImage(currentIndex + 1);
   });
 
   /* --- Videos: only one plays at a time --- */
@@ -207,6 +284,3 @@ if (form) {
     form.reset();
   });
 }
-
-/* ===== FOOTER YEAR ===== */
-document.getElementById('year').textContent = new Date().getFullYear();

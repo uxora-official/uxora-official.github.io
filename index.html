@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UXORA | Creative Agency">
+  <meta property="og:description" content="Professional creative solutions for brands and businesses.">
+  <meta property="og:image" content="https://uxora-official.github.io/images/link-preview.png">
+  <meta property="og:url" content="https://uxora-official.github.io/">
+  <meta property="og:site_name" content="UXORA">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://uxora-official.github.io/images/link-preview.png">
+
   <!-- ===== META & SEO ===== -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,6 +36,7 @@
     <div class="container nav-inner">
       <!-- Logo icon + UXORA name -->
       <a href="#home" class="logo">
+        <!-- >>> YOUR LOGO IMAGE: save your icon-only logo as images/uxora-logo.png <<< -->
         <img src="images/uxora-logo.png" alt="UXORA logo" height="40">
         <span class="logo-text">UXORA</span>
       </a>
@@ -83,7 +97,7 @@
       </div>
     </section>
 
-    <!-- ===== SHOWCASE / WORKS SECTION (featured projects) ===== -->
+    <!-- ===== SHOWCASE / WORKS SECTION (3 featured projects, no filter) ===== -->
     <section class="section section-dark" id="works">
       <div class="container">
         <div class="section-head reveal">
@@ -91,56 +105,71 @@
           <h2>Selected <span class="gradient-text">projects</span></h2>
         </div>
 
-        <!-- Filter buttons -->
-        <div class="filters reveal" id="filters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="graphic">Graphic</button>
-          <button class="filter-btn" data-filter="ui">UI</button>
-          <button class="filter-btn" data-filter="web">Website</button>
-        </div>
+        <!--
+          HOW THIS WORKS:
+          - Click a card = a popup opens, sized to the image, with category, title and description.
+          - ONE image per project  -> keep ONE <img> line.
+          - TWO or MORE images     -> add another <img> line right under the first one
+                                      (example: front and back of a flyer).
+            The popup then shows arrows and a counter (1 / 2) to switch images.
+            The card itself only shows the FIRST image.
+          - To change a card edit: the <img src>, data-category (graphic | ui | web),
+            data-desc (popup description), the <strong> title and the badge text.
+        -->
+        <div class="grid grid-3 reveal" id="workGrid">
 
-        <!-- Project cards: replace .work-thumb background with your images -->
-        <div class="grid grid-2" id="workGrid">
-          <article class="work reveal" data-category="graphic">
-            <div class="work-thumb" style="background-image:url('images/work-travel.jpg')"></div>
-            <div class="work-info">
-              <span class="tag">Graphic</span>
-              <h3>Travel Agency Business Designs</h3>
-              <p>Brochures and business materials designed to present the agency professionally.</p>
+          <!-- ===== PROJECT 1 (example with 2 images: front + back) ===== -->
+          <article class="p-item js-project" data-category="graphic"
+                   data-desc="A double-sided flyer. Use the arrows to see both the front and the back.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1 (front): change the file name in src <<< -->
+              <img src="images/gallery/saas/SM ONLINE.png" alt="SaaS 1">
+              <!-- >>> IMAGE 2 (back): delete this line if the project has only 1 image <<< -->
+            </div>
+            <div class="p-caption">
+              <span class="badge">Graphic</span>
+              <strong>Facebook Advertisement</strong>
+              <span class="p-more">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="work reveal" data-category="graphic">
-            <div class="work-thumb" style="background-image:url('images/work-wedding.jpg')"></div>
-            <div class="work-info">
-              <span class="tag">Graphic</span>
-              <h3>Wedding Invitations</h3>
-              <p>Elegant, custom invitation designs made for a memorable celebration.</p>
+          <!-- ===== PROJECT 2 (1 image) ===== -->
+          <article class="p-item js-project" data-category="graphic"
+                   data-desc="Elegant, custom invitation designs made for a memorable celebration.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/brochures/front.png" alt="front">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+               <img src="images/gallery/brochures/back.png" alt="back">
+            </div>
+            <div class="p-caption">
+              <span class="badge">Graphic</span>
+              <strong>Brochure - LAD Travel & Tours</strong>
+              <span class="p-more">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="work reveal" data-category="ui">
-            <div class="work-thumb" style="background-image:url('images/work-3.jpg')"></div>
-            <div class="work-info">
-              <span class="tag">UI</span>
-              <h3>Project Title (Client 3)</h3>
-              <p>Short description of what you delivered for this client.</p>
+          <!-- ===== PROJECT 3 (1 image) ===== -->
+          <article class="p-item js-project" data-category="ui"
+                   data-desc="Short description of what you delivered for this client. Replace this text with your own.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/flyers/Zark_s Burger (FRONT).png" alt="Project Title">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+               <img src="images/gallery/flyers/Zark_s Burger (BACK).png" alt="Project Title">
+            </div>
+            <div class="p-caption">
+              <span class="badge">GRAPHIC</span>
+              <strong>Zark's Burger Food Menu</strong>
+              <span class="p-more">View details &rarr;</span>
             </div>
           </article>
 
-          <article class="work reveal" data-category="web">
-            <div class="work-thumb" style="background-image:url('images/work-4.jpg')"></div>
-            <div class="work-info">
-              <span class="tag">Website</span>
-              <h3>Project Title (Client 4)</h3>
-              <p>Short description of what you delivered for this client.</p>
-            </div>
-          </article>
         </div>
 
         <!-- Button leading to the full gallery page -->
         <div class="center reveal">
-          <a href="gallery.html" class="btn btn-primary">View Full Gallery &amp; Videos</a>
+          <a href="gallery.html" class="btn btn-primary">View Gallery</a>
         </div>
       </div>
     </section>
@@ -187,10 +216,36 @@
           <p class="eyebrow">Contact</p>
           <h2>Let's build something <span class="gradient-text">great.</span></h2>
           <p>Tell us about your project and we'll get back to you.</p>
-          <!-- Social links -->
-          <div class="socials">
-            <a href="https://www.facebook.com/profile.php?id=61584747630484" target="_blank" rel="noopener">Facebook</a>
-            <a href="https://www.linkedin.com/company/143896415/" target="_blank" rel="noopener">LinkedIn</a>
+
+          <!-- Communication channels: Facebook (main) + LinkedIn (business) -->
+          <div class="channels">
+
+            <!-- Facebook: main channel for everyday clients -->
+            <a class="channel channel-primary" href="https://www.facebook.com/profile.php?id=61584747630484" target="_blank" rel="noopener" aria-label="Message UXORA on Facebook">
+              <span class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </span>
+              <span class="channel-body">
+                <span class="channel-tag">Main Channel</span>
+                <span class="channel-name">Facebook</span>
+                <span class="channel-desc">Our main line for everyday clients. Send us a message to start your project or ask a question.</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
+            <!-- LinkedIn: business clients (and everyone else) -->
+            <a class="channel" href="https://www.linkedin.com/company/143896415/" target="_blank" rel="noopener" aria-label="Connect with UXORA on LinkedIn">
+              <span class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              </span>
+              <span class="channel-body">
+                <span class="channel-tag">Business &amp; Professional</span>
+                <span class="channel-name">LinkedIn</span>
+                <span class="channel-desc">Best for business clients and partnerships, and open to all clients who prefer a professional channel.</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">&rarr;</span>
+            </a>
+
           </div>
         </div>
 
@@ -218,11 +273,35 @@
     </section>
   </main>
 
+  <!-- ===== PROJECT POPUP (opens when a work is clicked, sizes itself to the image) ===== -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+      <!-- Image area: arrows + counter only appear when a project has 2+ images -->
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="">
+        <button class="img-btn img-prev" id="imgPrev" type="button" aria-label="Previous image" hidden>&#8249;</button>
+        <button class="img-btn img-next" id="imgNext" type="button" aria-label="Next image" hidden>&#8250;</button>
+        <span class="img-count" id="imgCount" hidden></span>
+      </div>
+
+      <div class="modal-body">
+        <span class="badge" id="modalCat"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-nav">
+          <button class="filter-btn" id="modalPrev" type="button">&larr; Previous project</button>
+          <button class="filter-btn" id="modalNext" type="button">Next project &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> UXORA. All rights reserved.</p>
-      <p>UI &bull; Graphics &bull; Frontend</p>
+      <p>&copy; 2026 UXORA. All rights reserved.</p>
     </div>
   </footer>
 

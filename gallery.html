@@ -23,6 +23,7 @@
     <div class="container nav-inner">
       <!-- Logo icon + UXORA name -->
       <a href="index.html" class="logo">
+        <!-- >>> YOUR LOGO IMAGE: save your icon-only logo as images/uxora-logo.png <<< -->
         <img src="images/uxora-logo.png" alt="UXORA logo" height="40">
         <span class="logo-text">UXORA</span>
       </a>
@@ -70,54 +71,111 @@
         </div>
 
         <!--
-          HOW TO ADD A WORK:
+          HOW TO ADD OR EDIT A WORK:
           Copy one <figure> block, then change:
+          - the <img src>: path to YOUR IMAGE
+          - ONE image per work  -> keep ONE <img> line.
+          - TWO or MORE images  -> add another <img> line right under the first one
+                                   (example: front and back of a flyer).
+            The popup then shows arrows and a counter (1 / 2) to switch images.
+            The card itself only shows the FIRST image.
           - data-category: graphic | ui | web
           - data-type: client | example
-          - data-src: path to your image
-          - the title and label text
+          - data-desc: description shown in the popup
+          - the <strong> title and the badge text
         -->
         <div class="gallery-grid" id="galleryGrid">
 
-          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/travel-1.jpg" tabindex="0" role="button" aria-label="Open image: Travel brochure">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge">Client Work</span><strong>Travel Brochure</strong></figcaption>
+          <!-- ===== WORK 1 (example with 2 images: front + back) ===== -->
+          <figure class="p-item js-project" data-category="graphic" data-type="client"
+                  data-desc="A double-sided travel flyer. Use the arrows to see both sides.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1 (front): change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Travel Flyer front">
+              <!-- >>> IMAGE 2 (back): delete this line if the work has only 1 image <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Travel Flyer back">
+            </div>
+            <figcaption class="p-caption"><span class="badge">Client Work</span><strong>Travel Flyer</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/travel-2.jpg" tabindex="0" role="button" aria-label="Open image: Travel business design">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge">Client Work</span><strong>Travel Business Design</strong></figcaption>
+          <!-- ===== WORK 2 ===== -->
+          <figure class="p-item js-project" data-category="graphic" data-type="client"
+                  data-desc="Business design materials created for a travel agency client, keeping the brand look consistent across prints.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Travel Business Design">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge">Client Work</span><strong>Travel Business Design</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/wedding-1.jpg" tabindex="0" role="button" aria-label="Open image: Wedding invitation">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge">Client Work</span><strong>Wedding Invitation</strong></figcaption>
+          <!-- ===== WORK 3 ===== -->
+          <figure class="p-item js-project" data-category="graphic" data-type="client"
+                  data-desc="A custom wedding invitation design made to match the couple's style and the feel of their celebration.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Wedding Invitation">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge">Client Work</span><strong>Wedding Invitation</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="graphic" data-type="client" data-src="images/gallery/wedding-2.jpg" tabindex="0" role="button" aria-label="Open image: Wedding invitation suite">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge">Client Work</span><strong>Wedding Invitation Suite</strong></figcaption>
+          <!-- ===== WORK 4 ===== -->
+          <figure class="p-item js-project" data-category="graphic" data-type="client"
+                  data-desc="A matching set of wedding invitation pieces with a consistent, elegant look.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Wedding Invitation Suite">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge">Client Work</span><strong>Wedding Invitation Suite</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="ui" data-type="example" data-src="images/gallery/ui-1.jpg" tabindex="0" role="button" aria-label="Open image: Mobile app UI concept">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge badge-alt">Example Work</span><strong>Mobile App UI Concept</strong></figcaption>
+          <!-- ===== WORK 5 ===== -->
+          <figure class="p-item js-project" data-category="ui" data-type="example"
+                  data-desc="An example mobile app interface that shows our approach to clean layouts and easy navigation.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Mobile App UI Concept">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge badge-alt">Example Work</span><strong>Mobile App UI Concept</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="ui" data-type="example" data-src="images/gallery/ui-2.jpg" tabindex="0" role="button" aria-label="Open image: Dashboard UI concept">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge badge-alt">Example Work</span><strong>Dashboard UI Concept</strong></figcaption>
+          <!-- ===== WORK 6 ===== -->
+          <figure class="p-item js-project" data-category="ui" data-type="example"
+                  data-desc="An example dashboard interface that organizes data in a clear, readable layout.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Dashboard UI Concept">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge badge-alt">Example Work</span><strong>Dashboard UI Concept</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="web" data-type="example" data-src="images/gallery/web-1.jpg" tabindex="0" role="button" aria-label="Open image: Landing page concept">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge badge-alt">Example Work</span><strong>Landing Page Concept</strong></figcaption>
+          <!-- ===== WORK 7 ===== -->
+          <figure class="p-item js-project" data-category="web" data-type="example"
+                  data-desc="An example landing page design that shows how we present a brand online with a responsive frontend build.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Landing Page Concept">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge badge-alt">Example Work</span><strong>Landing Page Concept</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
 
-          <figure class="g-item" data-category="graphic" data-type="example" data-src="images/gallery/graphic-1.jpg" tabindex="0" role="button" aria-label="Open image: Social media design">
-            <div class="g-thumb"></div>
-            <figcaption><span class="badge badge-alt">Example Work</span><strong>Social Media Design</strong></figcaption>
+          <!-- ===== WORK 8 ===== -->
+          <figure class="p-item js-project" data-category="graphic" data-type="example"
+                  data-desc="An example social media design that shows our style for eye-catching, on-brand posts.">
+            <div class="p-thumb">
+              <!-- >>> IMAGE 1: change the file name in src <<< -->
+              <img src="images/gallery/FILE-NAME.png" alt="Social Media Design">
+              <!-- >>> NEED A 2ND IMAGE? Copy the line above and paste it here <<< -->
+            </div>
+            <figcaption class="p-caption"><span class="badge badge-alt">Example Work</span><strong>Social Media Design</strong><span class="p-more">View details &rarr;</span></figcaption>
           </figure>
+
+          <!-- >>> TO ADD MORE WORKS: copy any block above and paste it here <<< -->
 
         </div>
 
@@ -135,8 +193,9 @@
         </div>
 
         <div class="grid grid-3">
-          <!-- Video 1: replace file name and poster image -->
+          <!-- Video 1 -->
           <article class="video-card reveal">
+            <!-- >>> YOUR VIDEO #1: poster = thumbnail image, src = video file <<< -->
             <video controls preload="metadata" playsinline poster="images/video-1-poster.jpg">
               <source src="videos/video-1.mp4" type="video/mp4">
               Your browser does not support the video tag.
@@ -146,6 +205,7 @@
 
           <!-- Video 2 -->
           <article class="video-card reveal">
+            <!-- >>> YOUR VIDEO #2: poster = thumbnail image, src = video file <<< -->
             <video controls preload="metadata" playsinline poster="images/video-2-poster.jpg">
               <source src="videos/video-2.mp4" type="video/mp4">
               Your browser does not support the video tag.
@@ -155,6 +215,7 @@
 
           <!-- Video 3 -->
           <article class="video-card reveal">
+            <!-- >>> YOUR VIDEO #3: poster = thumbnail image, src = video file <<< -->
             <video controls preload="metadata" playsinline poster="images/video-3-poster.jpg">
               <source src="videos/video-3.mp4" type="video/mp4">
               Your browser does not support the video tag.
@@ -175,20 +236,35 @@
     </section>
   </main>
 
-  <!-- ===== LIGHTBOX (full-size image viewer) ===== -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">&#8249;</button>
-    <img id="lbImg" src="" alt="">
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Next image">&#8250;</button>
-    <p class="lb-caption" id="lbCaption"></p>
+  <!-- ===== PROJECT POPUP (opens when a work is clicked, sizes itself to the image) ===== -->
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+      <!-- Image area: arrows + counter only appear when a project has 2+ images -->
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="">
+        <button class="img-btn img-prev" id="imgPrev" type="button" aria-label="Previous image" hidden>&#8249;</button>
+        <button class="img-btn img-next" id="imgNext" type="button" aria-label="Next image" hidden>&#8250;</button>
+        <span class="img-count" id="imgCount" hidden></span>
+      </div>
+
+      <div class="modal-body">
+        <span class="badge" id="modalCat"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-nav">
+          <button class="filter-btn" id="modalPrev" type="button">&larr; Previous project</button>
+          <button class="filter-btn" id="modalNext" type="button">Next project &rarr;</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> UXORA. All rights reserved.</p>
-      <p>UI &bull; Graphics &bull; Frontend</p>
+      <p>&copy; 2026 UXORA. All rights reserved.</p>
     </div>
   </footer>
 
