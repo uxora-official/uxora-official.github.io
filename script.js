@@ -95,7 +95,8 @@ if (projectItems.length && modal) {
   function applyImageLayout() {
     const ratio = modalImg.naturalWidth / modalImg.naturalHeight;
     modalBox.classList.remove('img-missing');
-    modalBox.classList.toggle('is-stacked', ratio > 1.15);
+    // ALWAYS side by side (image left, details right) on every page.
+    modalBox.classList.remove('is-stacked');
   }
 
   /* --- Show one image of the open project (and resize the popup to it) --- */
@@ -236,6 +237,52 @@ if (isGalleryPage) {
 
   /* --- Videos: only one plays at a time --- */
   const videos = document.querySelectorAll('.video-card video');
+
+  /* --- Video box: wraps each video, matches its real shape (vertical or
+         wide), and shows the thumbnail (poster image) over the whole box.
+         Click the thumbnail to start the video. If the image file is
+         missing, the video shows its own first frame instead. --- */
+  videos.forEach(video => {
+    const wrap = document.createElement('div');
+    wrap.className = 'video-wrap';
+    video.parentNode.insertBefore(wrap, video);
+    wrap.appendChild(video);
+
+    // Make the box the same shape as the video (width / height)
+    const fitBox = () => {
+      if (video.videoWidth && video.videoHeight) {
+        wrap.style.setProperty('--vr', (video.videoWidth / video.videoHeight).toFixed(4));
+      }
+    };
+    if (video.readyState >= 1) fitBox();
+    else video.addEventListener('loadedmetadata', fitBox);
+
+    const poster = video.getAttribute('poster');
+    if (!poster) return;
+
+    const thumb = document.createElement('button');
+    thumb.type = 'button';
+    thumb.className = 'video-thumb';
+    thumb.setAttribute('aria-label', 'Play video');
+    thumb.innerHTML = '<img alt=""><span class="video-play"></span>';
+    const thumbImg = thumb.querySelector('img');
+    wrap.appendChild(thumb);
+
+    const hideThumb = () => { thumb.hidden = true; };
+    thumb.addEventListener('click', () => { hideThumb(); video.play(); });
+    video.addEventListener('play', hideThumb);
+
+    // Missing thumbnail file -> remove the overlay and show a frame of the video
+    thumbImg.addEventListener('error', () => {
+      thumb.remove();
+      video.removeAttribute('poster');
+      const seek = () => { video.currentTime = 0.5; };
+      if (video.readyState >= 1) seek();
+      else video.addEventListener('loadedmetadata', seek, { once: true });
+    });
+    thumbImg.src = poster;
+  });
+
   videos.forEach(video => {
     video.addEventListener('play', () => {
       videos.forEach(other => { if (other !== video) other.pause(); });

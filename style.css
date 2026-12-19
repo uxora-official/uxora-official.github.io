@@ -193,7 +193,7 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 /* ===== PROJECT CARDS (used by home works + gallery) ===== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 22px;
 }
 .p-item {
@@ -546,4 +546,119 @@ h3 { font-size: 1.25rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* =====================================================
+   SECTION BACKGROUNDS (home hero is NOT touched)
+   Colours stay in the brand palette. No glows, no blur, no fades.
+
+   Black sections  (Services, About, Contact)
+     -> same colour, plus a very faint grid (same style as the hero)
+   Darker sections (Works, Process)
+     -> a bit darker than before (#111), not black, plus very faint 
+        diagonal lines. Grid + diagonal alternate down the page so the
+        sections complement each other.
+   ===================================================== */
+.section:not(.section-dark) {
+  background-color: var(--black);
+  background-image:
+    linear-gradient(rgba(254,255,243,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(254,255,243,.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.section-dark {
+  background-color: #070707;   /* darker than charcoal, still not black */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(254,255,243,.035) 0 1px, transparent 1px 26px);
+}
+
+@media (max-width: 768px) {
+  .section:not(.section-dark) { background-size: 40px 40px; }
+}
+
+
+/* =====================================================
+   VIDEO SHOWCASE: video box fits the video's own shape
+   (video on the left, details on the right)
+   - The details column stays 340px (same as the popup).
+   - The video box matches the video's width/height ratio, so a vertical
+     video gets a narrow box with NO black sides. script.js sets --vr
+     (width / height of the video). Until it loads, 16:9 is used.
+   - --vh = the tallest the video box can be. Change it to make the
+     video box bigger or smaller.
+   ===================================================== */
+#videos .grid { grid-template-columns: 1fr; gap: 32px; }
+
+#videos .video-card {
+  display: flex; flex-direction: row;
+  width: fit-content; max-width: 100%;
+  margin-inline: auto;
+  background: var(--charcoal);
+  border: 1px solid rgba(254,255,243,.12);
+  border-radius: 18px;
+}
+
+/* Video area: its size follows the video's shape */
+.video-wrap {
+  --vh: min(78vh, 680px);
+  position: relative;
+  flex: 0 1 auto; min-width: 0;
+  width: min(calc(var(--vh) * var(--vr, 1.7778)), 840px);
+  aspect-ratio: var(--vr, 1.7778);
+  background: #000;
+}
+.video-wrap video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+/* Thumbnail: same size as the video box */
+.video-thumb {
+  position: absolute; inset: 0; z-index: 2;
+  padding: 0; border: 0; cursor: pointer;
+  background: #000;
+}
+.video-thumb[hidden] { display: none; }
+.video-thumb img {
+  width: 100%; height: 100%;
+  max-width: none;
+  object-fit: cover; display: block;
+}
+.video-play {
+  position: absolute; top: 50%; left: 50%;
+  width: 78px; height: 78px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--gradient);
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+  transition: transform .3s;
+}
+.video-play::after {          /* play triangle */
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-35%, -50%);
+  border-style: solid;
+  border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent var(--black);
+}
+.video-thumb:hover .video-play,
+.video-thumb:focus-visible .video-play { transform: translate(-50%, -50%) scale(1.1); }
+
+/* Details column (same as the popup's) */
+#videos .video-info {
+  flex: 0 0 340px; width: 340px;
+  padding: 40px 30px 30px;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  overflow-y: auto;
+}
+#videos .video-info h3 { font-size: 1.6rem; }
+#videos .video-info p { margin-top: 0; }
+
+/* Phones / small screens: video on top, details below */
+@media (max-width: 900px) {
+  #videos .video-card { flex-direction: column; align-items: center; width: 100%; }
+  .video-wrap { --vh: 70vh; width: min(calc(var(--vh) * var(--vr, 1.7778)), 100%); }
+  #videos .video-info { flex: 0 0 auto; width: 100%; padding: 22px; }
 }
