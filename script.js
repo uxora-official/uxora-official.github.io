@@ -297,7 +297,7 @@ if (form) {
   const submitBtn = form.querySelector('button[type="submit"]');
 
   // <-- Paste your Google Apps Script Web App URL here (ends with /exec)
-  const SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby6A_pGKfUwgVE6UFiLPUvFUayqsl6DWljov4yMR6egvJYlafnwFtrpU_Vflw2Kix__Xg/exec';
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
