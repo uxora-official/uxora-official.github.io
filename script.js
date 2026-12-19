@@ -290,13 +290,16 @@ if (isGalleryPage) {
   });
 }
 
-/* ===== CONTACT FORM: validation + send via email app (home page only) ===== */
+/* ===== CONTACT FORM: validation + send to Google Sheets & email (home page only) ===== */
 const form = document.getElementById('contactForm');
 if (form) {
   const statusEl = document.getElementById('formStatus');
-  const YOUR_EMAIL = 'hello@yourdomain.com'; // <-- Replace with your business email
+  const submitBtn = form.querySelector('button[type="submit"]');
 
-  form.addEventListener('submit', (e) => {
+  // <-- Paste your Google Apps Script Web App URL here (ends with /exec)
+  const SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const name = document.getElementById('name');
@@ -320,14 +323,42 @@ if (form) {
       return;
     }
 
-    // Opens the visitor's email app with the message prepared.
-    // (For a real backend form, connect Formspree or EmailJS here.)
-    const subject = encodeURIComponent(`New ${service} inquiry from ${name.value.trim()}`);
-    const body = encodeURIComponent(`${message.value.trim()}\n\nFrom: ${name.value.trim()} (${email.value.trim()})`);
-    window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+    // Disable the button while sending
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    statusEl.textContent = 'Sending your message...';
 
-    statusEl.textContent = 'Thank you! Your email app is opening to send your message.';
-    statusEl.classList.add('ok');
-    form.reset();
+    try {
+      // "text/plain" avoids a CORS preflight request, which Apps Script doesn't support
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: name.value.trim(),
+          email: email.value.trim(),
+          service: service,
+          message: message.value.trim()
+        })
+      });
+
+      const result = await response.json();
+      if (!result.success) throw new Error(result.error || 'Submission failed.');
+
+      statusEl.className = 'form-status ok';
+      statusEl.textContent = 'Thank you! Your message has been sent. We will get back to you soon.';
+      form.reset();
+    } catch (err) {
+      statusEl.className = 'form-status fail';
+      statusEl.textContent = 'Sorry, something went wrong. Please try again or email us at inquiries.uxora@gmail.com.';
+      console.error('Contact form error:', err);
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    }
   });
 }
