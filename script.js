@@ -22,6 +22,33 @@ navLinks.querySelectorAll('a').forEach(link => {
   });
 });
 
+/* ===== CLEAN URLS: scroll to section without leaving #hash in the address bar ===== */
+const cleanPath = p => p.replace(/index\.html$/, '');
+
+document.querySelectorAll('#navbar a').forEach(link => {
+  link.addEventListener('click', e => {
+    const url = new URL(link.href, window.location.href);
+
+    // Only handle links that point to a section on THIS page
+    const samePage = url.origin === window.location.origin &&
+                     cleanPath(url.pathname) === cleanPath(window.location.pathname);
+    if (!samePage || !url.hash) return;
+
+    e.preventDefault();
+
+    if (url.hash === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      const target = document.querySelector(url.hash);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Remove the #hash and "index.html" from the address bar
+    history.replaceState(null, '', cleanPath(window.location.pathname));
+  });
+});
+
 /* ===== SCROLL REVEAL ANIMATION ===== */
 const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
@@ -362,3 +389,10 @@ if (form) {
     }
   });
 }
+
+/* ===== CLEAN URL ON PAGE LOAD (e.g. arriving from gallery via index.html#contact) ===== */
+window.addEventListener('load', () => {
+  if (window.location.hash) {
+    setTimeout(() => history.replaceState(null, '', cleanPath(window.location.pathname)), 100);
+  }
+});
